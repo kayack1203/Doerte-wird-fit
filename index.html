@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fit mit Kettlebell – Trainingsplan</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2421;--mut:#6b726e;--acc:#2f7d6b;--acc2:#e8f1ee;--warn:#b5562e;--line:#e2ddd3}
+@media (prefers-color-scheme: dark){:root{--bg:#161a18;--card:#1f2623;--ink:#eef2ef;--mut:#9aa39e;--acc:#5fc2a8;--acc2:#243a33;--warn:#e08a63;--line:#33403b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:40px;font-size:16px}
+header{padding:18px 16px 4px}
+h1{font-size:1.4rem;margin:0}
+.sub{color:var(--mut);font-size:.9rem;margin-top:4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scroll-snap-type:x mandatory}
+nav button{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.92rem;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:6px;padding:2px 8px;font-size:.8rem;margin:0 6px 6px 0}
+h2{font-size:1.12rem;margin:6px 0 8px}
+h3{font-size:1rem;margin:16px 0 6px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:5px 0}
+.ex{border-top:1px solid var(--line);padding:12px 0}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ex-name{font-weight:600}
+.meta{color:var(--mut);font-size:.88rem}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--acc);font-size:.92rem}
+details p{margin:6px 0 0;font-size:.93rem}
+.sets{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.set{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:transparent;color:var(--acc);font-weight:600;font-size:1rem;cursor:pointer}
+.set.done{background:var(--acc);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:#fff;font-size:.95rem;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.big{width:100%;padding:14px;font-size:1rem}
+.clock{text-align:center;font-size:2.8rem;font-variant-numeric:tabular-nums;font-weight:700;margin:6px 0}
+.clock.alarm{color:var(--warn)}
+label{display:block;font-size:.92rem;color:var(--mut);margin-top:12px}
+input[type=range]{width:100%;margin-top:6px}
+textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;font:inherit;margin-top:6px}
+.log li{font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fit mit Kettlebell</h1>
+  <div class="sub" id="hint"></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Überblick</h2>
+    <ul>
+      <li><b>Gewicht:</b> 1 Kettlebell mit 8 kg zum Start, später 12 kg.</li>
+      <li><b>Rhythmus:</b> 6 Trainingstage mit je 30–40 Min., 1 Erholungstag. Das Radfahren kann weiterlaufen.</li>
+      <li><b>Vorab:</b> Kurzer Check beim Hausarzt, besonders bei Blutdruck, Herz oder Gelenkproblemen.</li>
+      <li><b>Stopp-Regel:</b> Stechender Schmerz heißt abbrechen. Muskelbrennen ist normal.</li>
+    </ul>
+  </section>
+
+  <nav id="nav" aria-label="Wochentage"></nav>
+
+  <section class="card" id="day"></section>
+
+  <section class="card">
+    <h2>Steigerung</h2>
+    <ul>
+      <li><b>Wochen 1–2:</b> Technik lernen, 2 Sätze, 8 kg.</li>
+      <li><b>Wochen 3–4:</b> 3 Sätze. Sind die Wiederholungen locker, Pausen verkürzen.</li>
+      <li><b>Ab Woche 5:</b> Swings, Kreuzheben und Goblet Squat auf 12 kg, sobald 3×12 sauber gelingen.</li>
+      <li><b>Danach:</b> Liegestütze tiefer (Wand → Tisch → Stuhl → Boden), Einbeinstand länger halten.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Pausen-Timer</h2>
+    <div class="clock" id="clock">00:00</div>
+    <div class="row">
+      <button class="btn alt" data-s="30">30 s</button>
+      <button class="btn alt" data-s="60">60 s</button>
+      <button class="btn alt" data-s="90">90 s</button>
+      <button class="btn" id="startBtn">Start</button>
+      <button class="btn alt" id="resetBtn">Reset</button>
+    </div>
+  </section>
+
+  <section class="card log">
+    <h2>Verlauf</h2>
+    <div class="meta" id="week"></div>
+    <ul id="logList"></ul>
+  </section>
+</main>
+
+<script>
+const DAYS = [
+ { label:"Mo", title:"Kraft A – Ganzkörper", dauer:"ca. 40 min", fokus:"Beine, Rücken, Rumpf",
+   warm:["Arme kreisen, je 10 vor und zurück","Hüftkreisen, je 10 pro Seite","10 Kniebeugen ohne Gewicht","10 Katzen-Kuh (Rücken rund, dann hohl)"],
+   ex:[
+    {n:"Goblet Squat (Kniebeuge mit KB)", s:3, r:"10", how:"KB mit beiden Händen vor der Brust halten, Ellbogen zeigen nach unten. Füße hüftbreit, Zehen leicht nach außen. Gesäß nach hinten und unten schieben, Brust aufrecht, bis die Oberschenkel etwa parallel zum Boden sind. Über die Fersen wieder hochdrücken.", tip:"Fällt es schwer? Auf einen Stuhl zielen: bis zum Aufsitzen gehen, kurz sitzen bleiben, dann aufstehen."},
+    {n:"Rumänisches Kreuzheben (KB)", s:3, r:"10", how:"KB in beiden Händen vor den Oberschenkeln. Hüfte nach hinten schieben, Rücken gerade, Knie nur leicht gebeugt. Die KB gleitet nah an den Beinen entlang, bis du hinten im Oberschenkel eine Dehnung spürst. Dann Hüfte nach vorn strecken und zurück in den Stand.", tip:"Der Rücken bleibt gerade. Die Bewegung kommt aus der Hüfte, nicht aus dem unteren Rücken."},
+    {n:"Liegestütz an Wand oder Tisch", s:3, r:"10", how:"Hände etwa schulterbreit an der Wand oder Tischkante. Körper bildet eine gerade Linie von Kopf bis Ferse. Brust Richtung Wand führen, Ellbogen leicht nach außen-unten, dann wegdrücken.", tip:"Je höher die Auflage, desto leichter. Später tiefer wechseln."},
+    {n:"Einarmiges Rudern (KB)", s:3, r:"10 je Seite", how:"Eine Hand und ein Knie auf Stuhl oder Bank abstützen, Rücken gerade. Die KB in der freien Hand hängen lassen. Ellbogen nah am Körper nach oben ziehen, kurz halten, langsam ablassen.", tip:"Die Schulter bleibt unten, nicht zum Ohr hochziehen."},
+    {n:"Unterarmstütz (Plank)", s:3, r:"20–30 Sek.", how:"Unterarme auf der Matte, Ellbogen unter den Schultern. Körper gerade von Kopf bis Ferse. Bauch und Gesäß anspannen und ruhig weiteratmen.", tip:"Lieber 15 Sekunden sauber als 60 Sekunden mit durchhängendem Rücken. Auf den Knien ist es erlaubt."},
+    {n:"Glute Bridge (Hüftheben)", s:3, r:"12", how:"Rückenlage, Füße aufgestellt, Arme neben dem Körper. Gesäß anheben, bis Schultern, Hüfte und Knie eine Linie bilden. Oben 1 Sekunde halten, langsam ablegen.", tip:"Die Kraft kommt aus dem Gesäß. Die Oberschenkel nicht überstrecken."}
+   ],
+   cool:"Dehnen: Oberschenkel-Rückseite und Brust, je 30 Sekunden." },
+
+ { label:"Di", title:"Mobilität, Rumpf & Balance", dauer:"ca. 30 min", fokus:"Beweglichkeit, Haltung, Gleichgewicht",
+   warm:["5 Min. locker gehen oder Gelenke kreisen","10 Katzen-Kuh, langsam atmen"],
+   ex:[
+    {n:"Vogelhund (Bird Dog)", s:3, r:"8 je Seite", how:"Vierfüßlerstand. Gegenüberliegenden Arm und Bein langsam strecken, bis Arm und Bein parallel zum Boden sind. Rücken bleibt ruhig. 2 Sekunden halten, zurück.", tip:"Kein Hohlkreuz. Wenn die Hüfte kippt, kleiner bewegen."},
+    {n:"Wandsitz", s:3, r:"20–30 Sek.", how:"Rücken an der Wand, Füße etwa eine Schrittlänge entfernt. Gleiten bis die Knie etwa 90 Grad bilden, halten.", tip:"Knie über den Füßen, nicht nach innen fallen lassen."},
+    {n:"Hüftbeuger-Dehnung im Ausfallschritt", s:2, r:"30 Sek. je Seite", how:"Ein Knie am Boden, anderer Fuß vorn. Hüfte leicht nach vorn schieben, bis vorn an der Hüfte ein Ziehen spürbar ist. Aufrecht bleiben.", tip:"Mit Matte unter dem Knie angenehmer."},
+    {n:"Brustöffner am Türrahmen", s:2, r:"30 Sek.", how:"Unterarme am Türrahmen auf Schulterhöhe abstützen, einen Schritt nach vorn gehen, bis sich die Brust öffnet.", tip:"Atmen. Die Dehnung darf kein Schmerz sein."},
+    {n:"Band-Außenrotation", s:2, r:"12 je Seite", how:"Ellbogen am Körper, Unterarm nach vorn (90 Grad). Band mit der Hand nach außen ziehen, Ellbogen bleibt am Körper. Langsam zurück.", tip:"Leichtes Band wählen. Es geht um saubere Bewegung, nicht um Kraft."},
+    {n:"Einbeinstand", s:3, r:"30 Sek. je Seite", how:"Auf einem Bein stehen, Knie leicht gebeugt, Blick nach vorn. Für mehr Herausforderung auf ein Balance-Kissen stellen.", tip:"Eine Hand an der Stuhllehne ist erlaubt."}
+   ],
+   cool:"Faszienrolle oder Ball für Waden und Oberschenkel, je ca. 1 Minute." },
+
+ { label:"Mi", title:"Kraft B – Hüfte, Schultern, Schritt", dauer:"ca. 40 min", fokus:"Hüfte, Schultern, Gleichgewicht",
+   warm:["Arme kreisen, je 10 vor und zurück","10 Ausfallschritte ohne Gewicht","10 Schulterbrücken (Glute Bridge)"],
+   ex:[
+    {n:"KB-Swing (beidhändig)", s:3, r:"10", how:"Füße etwa hüftbreit, KB vor den Füßen. Hüfte nach hinten schieben, KB zwischen den Beinen nach hinten schwingen lassen. Dann die Hüfte kraftvoll nach vorn strecken, die KB schwingt bis etwa Brusthöhe. Die Arme sind nur Seile.", tip:"Kein Hochheben mit den Armen. Wenn die Hüftbewegung noch nicht sitzt, erst das Rumänische Kreuzheben üben."},
+    {n:"Rückwärts-Ausfallschritt (Reverse Lunge)", s:3, r:"8 je Seite", how:"Aufrecht stehen. Einen Schritt nach hinten machen, vorderes Knie etwa über dem Fuß. Hinteres Knie Richtung Boden senken, über das vordere Bein zurück.", tip:"Für Gleichgewicht eine Hand an die Stuhllehne legen."},
+    {n:"KB-Schulterdrücken (Strict Press)", s:3, r:"6–8 je Seite", how:"KB mit einer Hand auf Schulterhöhe halten, Handgelenk gerade, Bauch angespannt. Gerade nach oben drücken, langsam zurück.", tip:"Mit 6 kg starten. Die Schulter braucht Zeit, sich daran zu gewöhnen."},
+    {n:"Band Pull-Aparts", s:3, r:"15", how:"Band auf Brusthöhe mit gestreckten Armen halten. Arme seitlich auseinanderziehen, bis das Band an der Brust anliegt. Schulterblätter zusammenführen, langsam zurück.", tip:"Gut für Haltung und Schulterkraft, passt ideal zum Radfahren."},
+    {n:"Seitstütz", s:3, r:"20 Sek. je Seite", how:"Auf einem Unterarm, Ellbogen unter der Schulter. Körper gerade, Hüfte anheben. Zur Erleichterung können die Knie abgelegt werden.", tip:"Atmen nicht anhalten."},
+    {n:"Step-ups auf eine Stufe", s:3, r:"10 je Seite", how:"Vor einer Treppenstufe (ca. 15–20 cm) oder einem stabilen Tritt stehen. Mit einem Fuß auf die Stufe steigen, ganz aufrichten, dann langsam zurück.", tip:"Am Geländer festhalten. Sicherheit geht vor."}
+   ],
+   cool:"Dehnen: Waden, Hüftbeuger, Brust, je 30 Sekunden." },
+
+ { label:"Do", title:"Radeln + Kraft-Auftakt", dauer:"ca. 30 min", fokus:"Mobilität, Rumpf, Kräftigung light",
+   warm:["5 Min. lockeres Gehen oder Gelenke kreisen"],
+   ex:[
+    {n:"Dead Bug", s:3, r:"8 je Seite", how:"Rückenlage, Arme zur Decke, Knie zur Hüfte gebeugt (90 Grad). Gegenüberliegenden Arm und Bein langsam strecken, ohne dass der untere Rücken abhebt. Zurück in die Ausgangsstellung.", tip:"Lieber kleiner und sauber. Der untere Rücken bleibt am Boden."},
+    {n:"Goblet Squat leicht", s:2, r:"12", how:"Wie am Montag, aber mit deutlich leichterem Tempo und ohne Eile.", tip:"Gut zum Einüben der Technik."},
+    {n:"Wand-Liegestütz", s:2, r:"10", how:"Wie am Montag, Schwierigkeit an der Auflage anpassen.", tip:"Pausen nach Bedarf."},
+    {n:"Bird Dog", s:2, r:"8 je Seite", how:"Wie am Dienstag, ruhig und kontrolliert.", tip:"Atmen nicht vergessen."}
+   ],
+   cool:"Dehnen: Oberschenkel, Hüfte, Brust, je 30 Sekunden." },
+
+ { label:"Fr", title:"Kraft C – Stabilität & Kraft", dauer:"ca. 40 min", fokus:"Beine, Griff, Rumpf, Gleichgewicht",
+   warm:["Arme kreisen, je 10 vor und zurück","10 Kniebeugen ohne Gewicht","10 Schulterbrücken"],
+   ex:[
+    {n:"Tempo-Goblet-Squat", s:3, r:"8", how:"KB vor der Brust. 3 Sekunden langsam absenken, unten kurz halten, dann kraftvoll hoch.", tip:"Das langsame Absenken stärkt die Beine besonders gut."},
+    {n:"KB-Kreuzheben vom Boden", s:3, r:"8", how:"KB zwischen den Füßen, Rücken gerade, Hüfte nach hinten. Die KB greifen, Beine drücken, Hüfte nach vorn. Die KB sinkt kontrolliert zurück auf den Boden.", tip:"Brust bleibt offen, Blick nach vorn unten."},
+    {n:"Liegestütz auf den Knien", s:3, r:"8–10", how:"Auf den Knien, Körper gerade von Knie bis Kopf. Brust Richtung Boden führen, dann wegdrücken.", tip:"Wer schon weiter ist, nimmt den Liegestütz auf den Zehen."},
+    {n:"Suitcase Carry (KB in einer Hand)", s:3, r:"30 Sek. je Seite", how:"KB in einer Hand, Schulter unten und zurück, Bauch fest. Kurze Strecke gehen, dann Seite wechseln.", tip:"Die Schulter darf nicht zur Seite kippen. Das trainiert die Stabilität."},
+    {n:"Dead Bug", s:3, r:"8 je Seite", how:"Wie am Donnerstag, aber langsamer und mit 2 Sekunden Pause in der Streckung.", tip:"Der Rücken bleibt am Boden."},
+    {n:"Einbeinstand", s:3, r:"30 Sek. je Seite", how:"Auf einem Bein stehen, Knie leicht gebeugt, Blick nach vorn.", tip:"Mit Balance-Kissen anspruchsvoller."}
+   ],
+   cool:"Dehnen: Oberschenkel-Rückseite, Brust, je 30 Sekunden." },
+
+ { label:"Sa", title:"Kettlebell-Kondition", dauer:"ca. 35 min", fokus:"Ausdauer mit KB, Kraft",
+   warm:["5 Min. locker gehen","2×10 Swings ohne KB (nur die Hüftbewegung üben)"],
+   ex:[
+    {n:"KB-Swing-Intervalle", s:8, r:"30 Sek. Swing, 60 Sek. Pause", how:"Jede Runde 30 Sekunden Swings im gleichmäßigen Rhythmus, dann 60 Sekunden locker gehen oder ruhig stehen. Die 8 Kreise sind die Runden.", tip:"Das Tempo ist moderat: Du solltest noch 2–3 Wiederholungen mehr schaffen können."},
+    {n:"Goblet Squat", s:3, r:"8", how:"Wie am Montag, mit ruhiger Atmung.", tip:"Auf die Knie achten: sie zeigen in die Richtung der Füße."},
+    {n:"Dead Bug", s:2, r:"8 je Seite", how:"Wie am Donnerstag.", tip:"Ruhig und kontrolliert bleiben."},
+    {n:"Suitcase Carry", s:2, r:"30 Sek. je Seite", how:"Wie am Freitag, kurze Strecke.", tip:"Gerade gehen, Schultern unten."}
+   ],
+   cool:"Dehnen: Oberschenkel, Hüfte, Waden, je 30 Sekunden, locker atmen." },
+
+ { label:"So", title:"Erholung", dauer:"ca. 30 min", fokus:"Regeneration",
+   warm:[],
+   ex:[
+    {n:"Lockerer Spaziergang", s:1, r:"20 Min.", how:"Zügig gehen, dabei sollte man noch reden können. Alternativ eine lockere Radrunde.", tip:"Erholung gehört zum Training. Muskeln wachsen in den Pausen."},
+    {n:"Dehnen", s:1, r:"10 Min.", how:"Oberschenkel-Rückseite, Hüftbeuger, Brust, Waden: je 30 Sekunden halten, locker atmen.", tip:"Nicht wippen. Die Dehnung nur bis zu einem leichten Ziehen."}
+   ],
+   cool:"" }
+];
+
+const STATE = {};
+const KEY = "kb-fit-v1";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = (new Date().getDay() + 6) % 7;
+const todayISO = () => new Date().toLocaleDateString("sv-SE");
+
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {log:[]}; } catch(e){ return {log:[]}; } }
+function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+
+function st(d,e,n){ const k=d+"-"+e; return STATE[k] || (STATE[k] = Array(n).fill(false)); }
+
+function tog(btn,d,e,s){
+  const a = st(d,e,DAYS[d].ex[e].s);
+  a[s] = !a[s];
+  btn.classList.toggle("done", a[s]);
+}
+
+function renderNav(){
+  const nav = document.getElementById("nav");
+  nav.innerHTML = DAYS.map((D,i)=>`<button data-i="${i}">${D.label}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>renderDay(+b.dataset.i)));
+}
+
+function renderDay(d){
+  const D = DAYS[d];
+  document.querySelectorAll("#nav button").forEach((b,i)=>b.classList.toggle("on", i===d));
+  let h = `<span class="tag">${D.dauer}</span><span class="tag">${D.fokus}</span><h2>${esc(D.title)}</h2>`;
+  if (D.warm.length) h += `<h3>Aufwärmen</h3><ul>${D.warm.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (D.ex.length){
+    h += `<h3>Übungen</h3><div class="meta">Zwischen den Sätzen 60–90 Sekunden Pause. Tippe einen Kreis an, wenn der Satz fertig ist.</div>`;
+    D.ex.forEach((x,e)=>{
+      const arr = st(d,e,x.s);
+      h += `<div class="ex">
+        <div class="ex-head"><span class="ex-name">${esc(x.n)}</span><span class="meta">${x.s} × ${esc(x.r)}</span></div>
+        <div class="sets">${arr.map((v,s)=>`<button class="set${v?" done":""}" onclick="tog(this,${d},${e},${s})" aria-label="Satz ${s+1}">${s+1}</button>`).join("")}</div>
+        <details><summary>Ausführung und Tipp</summary><p>${esc(x.how)}</p><p><b>Tipp:</b> ${esc(x.tip)}</p></details>
+      </div>`;
+    });
+  }
+  if (D.cool) h += `<h3>Ausklang</h3><p>${esc(D.cool)}</p>`;
+  h += `<h3>Selbstkontrolle</h3>
+    <label>Wie anstrengend war es? <b id="mv">5</b> von 10 (1 = sehr leicht, 10 = maximal)</label>
+    <input type="range" min="1" max="10" value="5" id="mood" oninput="document.getElementById('mv').textContent=this.value">
+    <label>Notiz (Gefühl, Schmerzen, Gewicht)</label>
+    <textarea id="note"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn big" onclick="finish(${d})">Einheit abschließen</button></div>
+    <p id="ok" class="meta" style="text-align:center"></p>`;
+  document.getElementById("day").innerHTML = h;
+  document.getElementById("day").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function finish(d){
+  const all = DAYS[d].ex.flatMap((x,e)=>st(d,e,x.s));
+  const done = all.filter(Boolean).length;
+  const data = load();
+  data.log.unshift({
+    date: todayISO(), title: DAYS[d].title,
+    mood: +document.getElementById("mood").value,
+    note: document.getElementById("note").value.trim(),
+    done, total: all.length
+  });
+  data.log = data.log.slice(0,60);
+  save(data);
+  document.getElementById("ok").textContent = `Gespeichert: ${done} von ${all.length} Sätzen. Gut gemacht!`;
+  renderLog();
+}
+
+function renderLog(){
+  const data = load();
+  const weekAgo = new Date(Date.now() - 6*864e5).toLocaleDateString("sv-SE");
+  const days = new Set(data.log.filter(l=>l.date>=weekAgo).map(l=>l.date));
+  document.getElementById("week").textContent = `Diese Woche: ${days.size} Trainingstag(e) eingetragen`;
+  const ul = document.getElementById("logList");
+  ul.innerHTML = data.log.length
+    ? data.log.slice(0,12).map(l=>`<li><b>${esc(l.date)}</b> · ${esc(l.title)} · ${l.done}/${l.total} Sätze · Anstrengung ${l.mood}/10${l.note ? " · " + esc(l.note) : ""}</li>`).join("")
+    : `<li>Noch keine Einheit eingetragen.</li>`;
+}
+
+/* Timer */
+let left = 0, tid = null;
+const clockEl = document.getElementById("clock");
+const startBtn = document.getElementById("startBtn");
+function showClock(){
+  const m = String(Math.floor(left/60)).padStart(2,"0");
+  const s = String(left%60).padStart(2,"0");
+  clockEl.textContent = m + ":" + s;
+}
+function stopTimer(){ clearInterval(tid); tid = null; startBtn.textContent = "Start"; }
+function preset(sec){ stopTimer(); clockEl.classList.remove("alarm"); left = sec; showClock(); }
+function toggleTimer(){
+  if (tid){ stopTimer(); return; }
+  if (left <= 0) return;
+  startBtn.textContent = "Pause";
+  tid = setInterval(()=>{
+    left--; showClock();
+    if (left <= 0){
+      stopTimer(); clockEl.classList.add("alarm");
+      try { navigator.vibrate && navigator.vibrate([300,150,300]); } catch(e){}
+    }
+  }, 1000);
+}
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>preset(+b.dataset.s)));
+startBtn.addEventListener("click", toggleTimer);
+document.getElementById("resetBtn").addEventListener("click", ()=>{ stopTimer(); left = 0; clockEl.classList.remove("alarm"); showClock(); });
+
+/* Start */
+document.getElementById("hint").textContent = `Heute ist ${DAYS[today].label}: ${DAYS[today].title}`;
+renderNav();
+renderDay(today);
+renderLog();
+showClock();
+</script>
+</body>
+</html>
